@@ -33,7 +33,7 @@ const Hero = () => {
   }, [images.length])
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 md:pt-20">
       {/* Background Elements */}
       <div className="absolute inset-0 bg-gradient-to-br from-bg-dark via-bg-secondary to-bg-dark" />
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,123,0,0.1),transparent_50%)]" />
@@ -55,7 +55,7 @@ const Hero = () => {
               className="mb-6"
             >
               
-              <h1 className="font-display font-bold text-3xl sm:text-4xl md:text-6xl lg:text-7xl xl:text-8xl mb-4 sm:mb-6">
+              <h1 className="font-display font-bold text-2xl sm:text-3xl md:text-6xl lg:text-7xl xl:text-8xl mb-4 sm:mb-6">
                 <span className="gradient-text">VyomGarud</span>
               </h1>
               

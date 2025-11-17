@@ -2,7 +2,7 @@
 
 A modern, responsive landing page for VyomGarud, a military-grade UAV/drone systems company. Built with Next.js 14, Tailwind CSS, and Framer Motion for a cutting-edge, futuristic aesthetic.
 
-## 🚀 Features
+## Features
 
 - **Modern Design**: Dark theme with military-grade, futuristic aesthetic
 - **Responsive**: Mobile-first design that works on all devices
@@ -20,7 +20,7 @@ A modern, responsive landing page for VyomGarud, a military-grade UAV/drone syst
 - **Typography**: Inter & Poppins fonts
 - **Language**: TypeScript
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 VyomGarud/
@@ -44,7 +44,7 @@ VyomGarud/
 └── next.config.js         # Next.js configuration
 ```
 
-## 🎨 Design System
+## Design System
 
 ### Colors
 - **Primary**: `#ff7b00` (Orange accent)
@@ -63,7 +63,7 @@ VyomGarud/
 - **Cards**: Dark background with hover effects
 - **Animations**: Fade-in, slide-up, and float effects
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 - Node.js 18+ 
@@ -105,7 +105,7 @@ npm run build
 npm run start
 ```
 
-## 📱 Sections Overview
+## Sections Overview
 
 ### 1. Hero Section
 - **VyomGarud** branding with gradient text
@@ -142,7 +142,7 @@ npm run start
 - Social media links
 - Footer with legal links
 
-## 🎯 Customization
+## Customization
 
 ### Updating Content
 - Edit component files in `/components/` to modify text and structure
@@ -159,7 +159,7 @@ npm run start
 - Update image references in components
 - Optimize images for web (WebP format recommended)
 
-## 🔧 Configuration
+## Configuration
 
 ### Environment Variables
 Create a `.env.local` file for environment-specific variables:
@@ -175,7 +175,7 @@ Update metadata in `app/layout.tsx`:
 - Open Graph tags
 - Twitter Card tags
 
-## 📊 Performance
+## Performance
 
 The site is optimized for performance with:
 - Next.js 14 App Router for optimal loading
@@ -184,7 +184,7 @@ The site is optimized for performance with:
 - Optimized fonts and images
 - Semantic HTML for accessibility
 
-## 🚀 Deployment
+## Deployment
 
 ### Vercel (Recommended)
 1. Push code to GitHub
@@ -196,7 +196,7 @@ The site is optimized for performance with:
 - **AWS Amplify**: Connect GitHub repository
 - **Docker**: Use included Dockerfile (if added)
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork the repository
 2. Create a feature branch
@@ -204,11 +204,11 @@ The site is optimized for performance with:
 4. Test thoroughly
 5. Submit a pull request
 
-## 📄 License
+## License
 
 This project is proprietary to VyomGarud. All rights reserved.
 
-## 📞 Support
+## Support
 
 For technical support or questions:
 - Email: dev@vyomgarud.com
@@ -217,4 +217,4 @@ For technical support or questions:
 
 ---
 
-**Built with ❤️ for VyomGarud's mission-critical operations**
+**Built with for VyomGarud's mission-critical operations**

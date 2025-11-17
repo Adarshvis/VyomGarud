@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { Menu, X, Zap } from 'lucide-react'
 import Image from 'next/image'
@@ -8,6 +8,7 @@ import Image from 'next/image'
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const navRef = useRef<HTMLElement>(null)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,6 +17,23 @@ const Navigation = () => {
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
+
+  // Close mobile menu when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (navRef.current && !navRef.current.contains(event.target as Node)) {
+        setIsOpen(false)
+      }
+    }
+
+    if (isOpen) {
+      document.addEventListener('mousedown', handleClickOutside)
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+    }
+  }, [isOpen])
 
   const navItems = [
     { name: 'Home', href: '#home' },
@@ -26,13 +44,14 @@ const Navigation = () => {
 
   return (
     <motion.nav
+      ref={navRef}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed top-0 w-full z-50 transition-all duration-300 ${
         scrolled ? 'bg-bg-dark/95 backdrop-blur-md border-b border-border-dark' : 'bg-transparent'
       }`}
     >
-      <div className="container-max section-padding">
+      <div className="container-max section-padding relative">
         <div className="flex items-center justify-between h-16 md:h-20">
           {/* Logo */}
           <motion.div
@@ -90,21 +109,26 @@ const Navigation = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden border-t border-border-dark mt-4 pt-4"
+            className="md:hidden absolute top-full left-0 right-0 bg-bg-dark/95 backdrop-blur-md border-t border-border-dark shadow-lg"
           >
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
+            <div className="section-padding py-4">
+              {navItems.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className="block py-3 text-text-secondary hover:text-primary transition-colors border-b border-border-dark/50 last:border-b-0"
+                >
+                  {item.name}
+                </a>
+              ))}
+              <button 
+                className="btn-primary w-full mt-4"
                 onClick={() => setIsOpen(false)}
-                className="block py-2 text-text-secondary hover:text-primary transition-colors"
               >
-                {item.name}
-              </a>
-            ))}
-            <button className="btn-primary w-full mt-4">
-              Get Started
-            </button>
+                Get Started
+              </button>
+            </div>
           </motion.div>
         )}
       </div>
